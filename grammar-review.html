@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adjectives & Adverbs Practice</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; max-width: 800px; margin: 0 auto; padding: 20px; background-color: #f4f7f6; }
+        h1 { color: #2c3e50; text-align: center; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
+        h2 { color: #2980b9; margin-top: 30px; border-left: 5px solid #3498db; padding-left: 10px; }
+        .task-container { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        .sentence { margin-bottom: 15px; }
+        input[type="text"] { padding: 8px; border: 1px solid #ccc; border-radius: 4px; width: 150px; font-size: 1rem; }
+        button { background-color: #3498db; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; font-size: 1rem; margin-top: 10px; transition: background 0.3s; }
+        button:hover { background-color: #2980b9; }
+        .feedback { margin-top: 10px; font-weight: bold; display: none; padding: 10px; border-radius: 4px; }
+        .explanation { font-size: 0.9rem; color: #555; background: #eef2f3; padding: 10px; margin-top: 5px; display: none; border-left: 3px solid #7f8c8d; }
+        .wrong { border-color: #e74c3c !important; background-color: #fdeaea; }
+        .correct { border-color: #27ae60 !important; background-color: #eafaf1; }
+        .score-display { text-align: right; font-weight: bold; color: #2c3e50; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+    <h1>Adjectives & Adverbs Practice</h1>
+
+    <div class="task-container" id="task1">
+        <h2>Task 1: Adjective or Adverb</h2>
+        <p>Fill in the correct form of the word in brackets.</p>
+        <div class="score-display" id="score1"></div>
+        
+        <div class="sentence">1. Joe climbs up <input type="text" data-ans="steep"> (steep) hills every weekend. <span class="explanation">"Steep" describes the noun "hills" (Adjective).</span></div>
+        <div class="sentence">2. He has <input type="text" data-ans="hardly"> (hard) done anything else. <span class="explanation">"Hardly" means "almost not" (Adverb).</span></div>
+        <div class="sentence">3. We drove on the highway <input type="text" data-ans="endlessly"> (endless). <span class="explanation">Describes the action "drove" (Adverb).</span></div>
+        <div class="sentence">4. ...before we arrived at a <input type="text" data-ans="huge"> (huge) valley. <span class="explanation">Describes the noun "valley" (Adjective).</span></div>
+        <div class="sentence">5. Peter has trained <input type="text" data-ans="hard"> (hard) in the last weeks. <span class="explanation">"Hard" is the adverb form of "hard" (it doesn't change here).</span></div>
+        <div class="sentence">6. I think he will be <input type="text" data-ans="better"> (good) than me. <span class="explanation">Comparative form: good -> better.</span></div>
+        
+        <button onclick="checkTask('task1')">Check My Answers</button>
+    </div>
+
+    <div class="task-container" id="task2">
+        <h2>Task 2: Good/Well, Hard/Hardly, Late/Lately</h2>
+        <div class="score-display" id="score2"></div>
+        
+        <div class="sentence">1. Liz doesn't speak Spanish very <input type="text" data-ans="well">. <span class="explanation">"Well" is the adverb form of "good".</span></div>
+        <div class="sentence">2. I haven't seen Jack <input type="text" data-ans="lately">. <span class="explanation">"Lately" means "recently".</span></div>
+        <div class="sentence">3. Sara's last English test was very <input type="text" data-ans="good">. <span class="explanation">Describes the noun "test" (Adjective).</span></div>
+        <div class="sentence">4. Mr. Meyer works very <input type="text" data-ans="hard">. <span class="explanation">"Hard" as an adverb means with effort.</span></div>
+        
+        <button onclick="checkTask('task2')">Check My Answers</button>
+    </div>
+
+    <script>
+        function checkTask(taskId) {
+            const container = document.getElementById(taskId);
+            const inputs = container.querySelectorAll('input');
+            const explanations = container.querySelectorAll('.explanation');
+            const scoreDisplay = document.getElementById('score' + taskId.slice(-1));
+            
+            let correctCount = 0;
+            let total = inputs.length;
+
+            inputs.forEach((input, index) => {
+                const userAnswer = input.value.trim().toLowerCase();
+                const correctAnswer = input.getAttribute('data-ans').toLowerCase();
+
+                if (userAnswer === correctAnswer) {
+                    input.classList.remove('wrong');
+                    input.classList.add('correct');
+                    explanations[index].style.display = 'block'; // Show explanation for correct ones
+                    correctCount++;
+                } else {
+                    input.classList.add('wrong');
+                    input.classList.remove('correct');
+                    // We don't show the explanation/answer yet so they can try again
+                    explanations[index].style.display = 'none';
+                }
+            });
+
+            scoreDisplay.innerText = `Score: ${correctCount} / ${total}`;
+
+            if (correctCount === total) {
+                alert("Great job! You got everything right in this section.");
+            } else {
+                alert("Some answers are incorrect. The wrong answers are highlighted in red. Try to correct them!");
+            }
+        }
+    </script>
+</body>
+</html>
